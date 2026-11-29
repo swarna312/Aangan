@@ -1,0 +1,392 @@
+/* ==========================================================
+   AANGAN - ADMIN PORTAL STYLES (Burgundy & White)
+   Design System: AANGAN Signature Boutique Residence
+   ========================================================== */
+
+/* Room Management Visual Grid */
+.room-grid-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.room-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--muted-rose);
+}
+
+.legend-dot.available { background: var(--status-green); }
+.legend-dot.partial { background: var(--soft-gold); }
+.legend-dot.full { background: var(--burgundy-dark); }
+
+.rooms-visual-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.room-admin-card {
+    background: var(--pure-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--muted-rose);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.room-admin-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.room-admin-card.status-available {
+    border-top: 6px solid var(--status-green);
+}
+
+.room-admin-card.status-partial {
+    border-top: 6px solid var(--soft-gold);
+}
+
+.room-admin-card.status-full {
+    border-top: 6px solid var(--burgundy-dark);
+}
+
+.room-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.room-card-number {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--burgundy-dark);
+}
+
+.room-card-type {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--subtle-grey);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.occupancy-meter {
+    margin: 14px 0;
+}
+
+.meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--burgundy-dark);
+}
+
+.meter-track {
+    width: 100%;
+    height: 10px;
+    background: var(--warm-ivory);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--muted-rose);
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: var(--radius-md);
+    transition: width 0.5s ease;
+}
+
+.meter-fill.green { background: var(--status-green); }
+.meter-fill.gold { background: var(--soft-gold); }
+.meter-fill.burgundy { background: var(--burgundy-dark); }
+
+.room-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px dashed var(--muted-rose);
+}
+
+/* Dynamic Charts Layout */
+.charts-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.chart-card {
+    background: var(--pure-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--muted-rose);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.donut-chart-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 28px;
+    padding: 16px 8px;
+}
+
+/* SVG Crisp Donut Chart */
+.svg-donut-container {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.donut-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.donut-track {
+    fill: none;
+    stroke: var(--warm-ivory);
+    stroke-width: 16;
+}
+
+.donut-segment {
+    fill: none;
+    stroke-width: 16;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1s ease-in-out;
+}
+
+.donut-seg-occupied {
+    stroke: var(--burgundy-dark);
+}
+
+.donut-center-metric {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.donut-center-metric .metric-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--burgundy-dark);
+    line-height: 1.1;
+    font-family: var(--font-heading);
+}
+
+.donut-center-metric .metric-lbl {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--subtle-grey);
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    margin-top: 2px;
+}
+
+/* Clean Structured Legend */
+.donut-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--warm-ivory);
+    border: 1px solid var(--muted-rose);
+    transition: var(--transition);
+}
+
+.legend-row:hover {
+    background: var(--warm-ivory);
+}
+
+.legend-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid var(--muted-rose);
+}
+
+.legend-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-family: var(--font-mono);
+}
+
+.legend-title {
+    font-size: 0.8rem;
+    color: var(--burgundy-dark);
+    font-weight: 600;
+}
+
+.legend-val {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--burgundy-dark);
+}
+
+/* Modern Bar Chart with Axis & Subtle Grid */
+.bar-chart-container {
+    display: flex;
+    gap: 12px;
+    height: 160px;
+    padding-top: 8px;
+}
+
+.bar-y-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--subtle-grey);
+    font-weight: 700;
+    padding-bottom: 24px;
+    text-align: right;
+    min-width: 36px;
+}
+
+.bar-chart-canvas {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.bar-grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.grid-line {
+    width: 100%;
+    height: 1px;
+    background: rgba(5, 5, 5, 0.1);
+}
+
+.bar-columns-wrapper {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.bar-column-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar-track {
+    width: 100%;
+    height: calc(100% - 24px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.bar-fill-bar {
+    width: 70%;
+    max-width: 32px;
+    background: var(--burgundy-dark);
+    border: 1px solid var(--muted-rose);
+    border-radius: 6px 6px 2px 2px;
+    transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.bar-fill-bar:hover {
+    transform: scaleY(1.04);
+    background: var(--soft-gold);
+}
+
+.bar-fill-bar.bar-highlight {
+    background: var(--soft-gold);
+}
+
+.bar-col-label {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--burgundy-dark);
+}
+
+@media (max-width: 1024px) {
+    .rooms-visual-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .charts-split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .rooms-visual-grid {
+        grid-template-columns: 1fr;
+    }
+}

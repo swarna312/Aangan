@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Details – AANGAN Hostel</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/student.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23641D32'/><text y='70' x='20' font-size='60' fill='%23C6A16B' font-family='serif'>A</text></svg>">
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-symbol">A</div>
+                <div class="brand-text-wrap">
+                    <h2>AANGAN</h2>
+                    <span class="brand-portal-tag">Student Residence</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-label">Main</li>
+                <li><a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a></li>
+                <li><a href="profile.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span> My Profile</a></li>
+                <li><a href="room.html" class="sidebar-link active"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span> Room Details</a></li>
+                <li><a href="fees.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span> Fee Details</a></li>
+                <li><a href="attendance.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Attendance</a></li>
+
+                <li class="menu-label">Services & Community</li>
+                <li><a href="complaints.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Complaints</a></li>
+                <li><a href="notices.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span> Notices</a></li>
+                <li><a href="support.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Help & Support</a></li>
+
+                <li class="menu-label">Account</li>
+                <li><a href="#" class="sidebar-link logout-trigger"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> Logout</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar-small" data-user-avatar>A</div>
+                    <div class="user-meta-small">
+                        <h4 data-user-name>Student</h4>
+                        <p data-user-usn>USN</p>
+                    </div>
+                </div>
+                <button class="btn-icon logout-trigger" title="Sign out">⏻</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" aria-label="Open navigation drawer">☰</button>
+                    <button class="topbar-back-btn" onclick="if(history.length > 1){history.back();}else{window.location.href='dashboard.html';}" title="Go back to previous page">← Back</button>
+                    <div class="topbar-page-title">
+                        <h1>Assigned Room Details</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <a href="profile.html" style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+                        <div class="user-avatar-small" data-user-avatar>A</div>
+                        <span style="font-weight:600; font-size:0.9rem; color:var(--burgundy-dark);" data-user-name>Student</span>
+                    </a>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Room Visual Overview -->
+                <div class="card-panel">
+                    <div class="card-header-flex">
+                        <div>
+                            <span class="eyebrow">RESIDENTIAL ALLOCATION</span>
+                            <h2 style="font-size:1.8rem; color:var(--burgundy-dark);">Room <span id="roomNoDisplay">A-101</span></h2>
+                            <p style="color:var(--subtle-grey); font-size:0.9rem;"><span id="roomFloorDisplay">Floor 1</span> • Block A (East Wing)</p>
+                        </div>
+                        <span class="badge badge-success" id="roomStatusBadge">FULL</span>
+                    </div>
+
+                    <div class="room-visual-card">
+                        <!-- Bed Visualizer -->
+                        <div>
+                            <h4 style="font-size:1.05rem; color:var(--burgundy-dark); margin-bottom:12px;">Bed Allotment Visualizer</h4>
+                            <div class="room-beds-grid">
+                                <div class="bed-box current-user">
+                                    <div class="bed-icon"><svg viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></div>
+                                    <strong style="color:var(--burgundy-dark); font-size:0.95rem;">Bed 1 (Your Bed)</strong>
+                                    <div style="font-size:0.8rem; color:var(--soft-gold); font-weight:700;">Allocated to You</div>
+                                </div>
+
+                                <div class="bed-box occupied">
+                                    <div class="bed-icon"><svg viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></div>
+                                    <strong style="color:var(--burgundy-dark); font-size:0.95rem;">Bed 2 (Roommate)</strong>
+                                    <div style="font-size:0.8rem; color:var(--burgundy-deep); font-weight:600;">Rohan Patel</div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:24px;">
+                                <h4 style="font-size:1.05rem; color:var(--burgundy-dark); margin-bottom:12px;">Room Configuration</h4>
+                                <div style="display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
+                                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--light-border); padding-bottom:6px;">
+                                        <span style="color:var(--subtle-grey);">Room Type:</span> <strong id="roomTypeDisplay">DOUBLE SHARING</strong>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--light-border); padding-bottom:6px;">
+                                        <span style="color:var(--subtle-grey);">Total Capacity:</span> <strong id="roomCapacityDisplay">2 / 2 Beds Occupied</strong>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--light-border); padding-bottom:6px;">
+                                        <span style="color:var(--subtle-grey);">Base Tariff:</span> <strong id="roomFeeDisplay">₹75,000 / year</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Roommates List -->
+                        <div>
+                            <h4 style="font-size:1.05rem; color:var(--burgundy-dark); margin-bottom:12px;">Assigned Roommate(s)</h4>
+                            <div id="roommatesListContainer" class="roommate-list">
+                                <!-- Rendered dynamically by student.js -->
+                            </div>
+
+                            <div style="margin-top:24px;">
+                                <h4 style="font-size:1.05rem; color:var(--burgundy-dark); margin-bottom:12px;">Room Inclusions & Amenities</h4>
+                                <div id="roomAmenitiesList" style="display:flex; flex-wrap:wrap;">
+                                    <!-- Rendered dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- House Rules & Maintenance Guidance -->
+                <div class="card-panel">
+                    <h3 style="font-size:1.2rem; color:var(--burgundy-dark); margin-bottom:14px;">Resident Guidelines</h3>
+                    <ul style="font-size:0.9rem; color:var(--subtle-grey); line-height:1.8; padding-left:20px;">
+                        <li>Quiet study hours are strictly observed between 10:00 PM and 06:00 AM.</li>
+                        <li>High-power induction plates, immersion heaters, and unauthorized electrical fixtures are not permitted in bedrooms.</li>
+                        <li>For any fixture damages, water leakage, or electrical snags, please file an instant request via the <a href="complaints.html" style="color:var(--burgundy-deep); font-weight:600;">Complaints Portal</a>.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/data-store.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/student.js"></script>
+</body>
+</html>

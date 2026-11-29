@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Management – AANGAN Admin</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23641D32'/><text y='70' x='20' font-size='60' fill='%23C6A16B' font-family='serif'>A</text></svg>">
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="brand-symbol">A</div>
+                <div class="brand-text-wrap">
+                    <h2>AANGAN</h2>
+                    <span class="brand-portal-tag">Hostel Administration</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-label">Operations</li>
+                <li><a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</a></li>
+                <li><a href="students.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Student Management</a></li>
+                <li><a href="rooms.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span> Room Management</a></li>
+                <li><a href="fees.html" class="sidebar-link active"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg></span> Fee Management</a></li>
+                <li><a href="attendance.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg></span> Attendance Tracker</a></li>
+
+                <li class="menu-label">Support & Dispatch</li>
+                <li><a href="complaints.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span> Complaints Triage</a></li>
+                <li><a href="notices.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span> Notices Publisher</a></li>
+                <li><a href="settings.html" class="sidebar-link"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Hostel Settings</a></li>
+
+                <li class="menu-label">Account</li>
+                <li><a href="#" class="sidebar-link logout-trigger"><span class="sidebar-icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span> Logout</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar-small" style="background:var(--burgundy-deep); color:var(--soft-gold);">AD</div>
+                    <div class="user-meta-small">
+                        <h4 data-user-name>Administrator</h4>
+                        <p data-user-role>Superintendent</p>
+                    </div>
+                </div>
+                <button class="btn-icon logout-trigger" title="Sign out">⏻</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" aria-label="Open navigation drawer">☰</button>
+                    <button class="topbar-back-btn" onclick="if(history.length > 1){history.back();}else{window.location.href='dashboard.html';}" title="Go back to previous page">← Back</button>
+                    <div class="topbar-page-title">
+                        <h1>Hostel Fee & Revenue Management</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div class="user-avatar-small">W</div>
+                        <span style="font-weight:600; font-size:0.9rem; color:var(--burgundy-dark);" data-user-name>Dr. Rajeshwar Sharma</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="card-panel">
+                    <div class="card-header-flex">
+                        <div>
+                            <span class="eyebrow">FINANCIAL LEDGER</span>
+                            <h2 style="font-size:1.6rem; color:var(--burgundy-dark);">Student Fee Accounts</h2>
+                            <p style="color:var(--subtle-grey); font-size:0.9rem;">
+                                Monitor annual hostel tariffs, verify receipts, track pending dues, and record offline payments.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Search & Filter Controls -->
+                    <div style="display:flex; gap:14px; margin-bottom:22px; flex-wrap:wrap; align-items:center;">
+                        <div style="flex:1; min-width:260px;">
+                            <input type="text" id="feeSearchInput" class="form-input" placeholder="Search by student name or USN...">
+                        </div>
+                        <div style="width:200px;">
+                            <select id="feeStatusFilter" class="form-input">
+                                <option value="ALL">All Payment Statuses</option>
+                                <option value="PAID">Paid / Cleared</option>
+                                <option value="PENDING">Pending Dues</option>
+                                <option value="OVERDUE">Overdue Accounts</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-responsive">
+                        <table class="aangan-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>USN</th>
+                                    <th>Total Fee</th>
+                                    <th>Amount Paid</th>
+                                    <th>Balance</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feesTableBody">
+                                <!-- Populated dynamically by admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Record Payment Modal -->
+    <div class="aangan-modal" id="recordPaymentModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Record Student Payment</h3>
+                <button class="modal-close" id="closeRecordPaymentModal">&times;</button>
+            </div>
+            <form id="adminPaymentForm">
+                <input type="hidden" id="recStudentIdHidden">
+                <div class="modal-body">
+                    <div style="padding:14px; background:var(--warm-ivory); border-radius:var(--radius-sm); margin-bottom:18px;">
+                        <span style="font-size:0.8rem; color:var(--subtle-grey); text-transform:uppercase;">Student Account:</span>
+                        <h4 id="recStudentNameDisplay" style="font-size:1.3rem; color:var(--burgundy-dark); margin-top:2px;">Aarav Sharma</h4>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Amount Collected (INR)</label>
+                        <input type="number" id="recAmountInput" class="form-input" min="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select id="recMethodSelect" class="form-input" required>
+                            <option value="CASH">Cash Deposit at Hostel Desk</option>
+                            <option value="ONLINE_NETBANKING">Direct Bank Transfer (NEFT/RTGS)</option>
+                            <option value="UPI">UPI Payment</option>
+                            <option value="CREDIT_DEBIT_CARD">POS Machine Card Swipe</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Receipt Notes / Voucher #</label>
+                        <input type="text" id="recNotesInput" class="form-input" placeholder="e.g. Bank Challan #883921">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Payment to Ledger</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/data-store.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

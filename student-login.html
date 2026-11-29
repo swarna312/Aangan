@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login – AANGAN Hostel Platform</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23641D32'/><text y='70' x='20' font-size='60' fill='%23C6A16B' font-family='serif'>A</text></svg>">
+</head>
+<body class="auth-page">
+
+    <div class="login-split-card">
+        <!-- Visual Side -->
+        <div class="login-image-side" style="background-image: url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80');">
+            <div class="login-image-overlay"></div>
+            <div class="login-image-content">
+                <a href="index.html" class="brand-logo" style="margin-bottom: 24px;">
+                    <div class="brand-symbol">A</div>
+                    <span class="brand-text">AANGAN</span>
+                </a>
+                <span class="eyebrow" style="color:var(--soft-gold);">RESIDENT STUDENT ACCESS</span>
+                <h2 style="color:var(--pure-white); font-size:2rem; margin-top:8px; line-height:1.2;">
+                    Your campus comfort starts here.
+                </h2>
+            </div>
+            <div class="login-image-content" style="font-size:0.85rem; color:rgba(255,255,255,0.8); line-height:1.6;">
+                "AANGAN brings together comfort, convenience, and community to make hostel life easier."
+            </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="login-form-side">
+            <div style="margin-bottom: 24px;">
+                <span class="eyebrow">SIGN IN TO YOUR ROOM</span>
+                <h2 style="font-size: 1.8rem; color: var(--burgundy-dark); margin-bottom: 6px;">Student Login</h2>
+                <p style="color: var(--subtle-grey); font-size: 0.9rem;">Enter your university seat number (USN) or registered email.</p>
+            </div>
+
+            <div id="loginAlertBox" style="display:none; padding:12px 16px; border-radius:var(--radius-sm); margin-bottom:20px; font-size:0.88rem;"></div>
+
+            <form id="studentLoginForm">
+                <div class="form-group">
+                    <label class="form-label">University USN / Email</label>
+                    <input type="text" id="studentIdentifier" class="form-input" placeholder="e.g. 1AG22CS045" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label class="form-label" style="margin-bottom: 0;">Password</label>
+                        <a href="#" onclick="alert('For demo evaluation: your password is student123. If reset is required, contact your warden.'); return false;" style="font-size: 0.8rem; color: var(--burgundy-deep);">Forgot Password?</a>
+                    </div>
+                    <div class="form-input-wrap">
+                        <input type="password" id="studentPassword" class="form-input" placeholder="••••••••" required>
+                        <button type="button" class="password-toggle" id="togglePasswordBtn">👁</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; font-size: 0.88rem;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--subtle-grey);">
+                        <input type="checkbox" id="rememberMeCheck" checked> Remember this device
+                    </label>
+                </div>
+
+                <button type="submit" id="submitLoginBtn" class="btn btn-primary" style="width: 100%;">
+                    Log In to Student Portal
+                </button>
+            </form>
+
+            <!-- Demo Helper Button -->
+            <div class="demo-helper-box">
+                <div style="font-weight: 600; color: var(--burgundy-dark); margin-bottom: 4px;">Quick Demo Evaluation:</div>
+                <div style="color: var(--subtle-grey); font-size: 0.8rem;">
+                    Pre-fills student sample account (USN: <code>1AG22CS045</code>, Pass: <code>student123</code>)
+                </div>
+                <button type="button" class="demo-fill-btn" id="prefillStudentBtn">Auto-fill Demo Credentials</button>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px; font-size: 0.88rem; color: var(--subtle-grey);">
+                Need to access administrative controls? <a href="admin-login.html" style="color: var(--burgundy-deep); font-weight: 600;">Admin Login &rarr;</a>
+                <br><br>
+                <a href="login.html" style="color: var(--subtle-grey);">&larr; Back to Portal Selection</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/data-store.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("studentLoginForm");
+            const alertBox = document.getElementById("loginAlertBox");
+            const submitBtn = document.getElementById("submitLoginBtn");
+            const passInput = document.getElementById("studentPassword");
+            const toggleBtn = document.getElementById("togglePasswordBtn");
+            const prefillBtn = document.getElementById("prefillStudentBtn");
+
+            // Password toggle
+            toggleBtn.addEventListener("click", () => {
+                const isPass = passInput.type === "password";
+                passInput.type = isPass ? "text" : "password";
+                toggleBtn.textContent = isPass ? "🔒" : "👁";
+            });
+
+            // Demo prefill
+            prefillBtn.addEventListener("click", () => {
+                document.getElementById("studentIdentifier").value = "1AG22CS045";
+                passInput.value = "student123";
+            });
+
+            // Form Submit
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                alertBox.style.display = "none";
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Authenticating...";
+
+                const identifier = document.getElementById("studentIdentifier").value;
+                const password = passInput.value;
+                const rememberMe = document.getElementById("rememberMeCheck").checked;
+
+                try {
+                    const res = await window.aanganApi.login(identifier, password, "STUDENT");
+                    if (res.success) {
+                        window.aanganAuth.setCurrentUser(res.user, rememberMe);
+                        alertBox.style.display = "block";
+                        alertBox.style.background = "var(--status-green-bg)";
+                        alertBox.style.color = "var(--status-green)";
+                        alertBox.textContent = `Welcome back, ${res.user.displayName}! Redirecting to student dashboard...`;
+                        setTimeout(() => {
+                            window.location.href = "student/dashboard.html";
+                        }, 700);
+                    } else {
+                        alertBox.style.display = "block";
+                        alertBox.style.background = "var(--status-red-bg)";
+                        alertBox.style.color = "var(--status-red)";
+                        alertBox.textContent = res.error || "Login failed. Please verify credentials.";
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Log In to Student Portal";
+                    }
+                } catch (err) {
+                    alertBox.style.display = "block";
+                    alertBox.style.background = "var(--status-red-bg)";
+                    alertBox.style.color = "var(--status-red)";
+                    alertBox.textContent = "Server error or connection failed. Try again.";
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = "Log In to Student Portal";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
