@@ -37,23 +37,25 @@ class StudentPortalController {
     }
 
     renderActivePage() {
-        const path = window.location.pathname;
-        if (path.includes("dashboard.html")) {
-            this.initDashboard();
-        } else if (path.includes("profile.html")) {
+        const path = window.location.pathname.toLowerCase();
+
+        // DOM-element check first (guarantees execution across Vercel cleanUrls, rewrite rules, and direct links)
+        if (document.getElementById("profileName") || path.includes("profile")) {
             this.initProfile();
-        } else if (path.includes("room.html")) {
+        } else if (document.getElementById("roomNoDisplay") || path.includes("room")) {
             this.initRoom();
-        } else if (path.includes("fees.html")) {
+        } else if (document.getElementById("openPaymentModalBtn") || document.getElementById("feeTotal") || path.includes("fees")) {
             this.initFees();
-        } else if (path.includes("attendance.html")) {
+        } else if (document.getElementById("attendanceCalendar") || path.includes("attendance")) {
             this.initAttendance();
-        } else if (path.includes("complaints.html")) {
+        } else if (document.getElementById("complaintsListContainer") || path.includes("complaints")) {
             this.initComplaints();
-        } else if (path.includes("notices.html")) {
+        } else if (document.getElementById("studentNoticesGrid") || path.includes("notices")) {
             this.initNotices();
-        } else if (path.includes("support.html")) {
+        } else if (document.getElementById("supportTicketForm") || path.includes("support")) {
             this.initSupport();
+        } else if (document.getElementById("statRoomNumber") || document.getElementById("studentGreeting") || path.includes("dashboard")) {
+            this.initDashboard();
         }
     }
 

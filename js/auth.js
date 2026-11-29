@@ -34,7 +34,7 @@ class AanganAuth {
         sessionStorage.removeItem(this.sessionKey);
         // Determine root relative path to login
         const currentPath = window.location.pathname;
-        if (currentPath.includes("/student/") || currentPath.includes("/admin/")) {
+        if (currentPath.includes("/student") || currentPath.includes("/admin")) {
             window.location.href = "../login.html";
         } else {
             window.location.href = "login.html";
@@ -44,7 +44,7 @@ class AanganAuth {
     requireAuth(requiredRole = null) {
         const user = this.getCurrentUser();
         const currentPath = window.location.pathname;
-        const isInSubfolder = currentPath.includes("/student/") || currentPath.includes("/admin/");
+        const isInSubfolder = currentPath.includes("/student") || currentPath.includes("/admin");
         const loginUrl = isInSubfolder ? "../login.html" : "login.html";
         const studentHome = isInSubfolder ? "../student/dashboard.html" : "student/dashboard.html";
         const adminHome = isInSubfolder ? "../admin/dashboard.html" : "admin/dashboard.html";

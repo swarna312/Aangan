@@ -13,6 +13,14 @@ class AanganAPI {
     }
 
     async checkBackendHealth() {
+        // If hosted on HTTPS (like Vercel) and baseUrl is HTTP, do NOT attempt fetch to avoid Mixed Content error
+        if (window.location.protocol === "https:" && this.baseUrl.startsWith("http://")) {
+            this.isBackendLive = false;
+            this.hasCheckedBackend = true;
+            this.updateBackendStatusBadge();
+            return false;
+        }
+
         try {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 1200);

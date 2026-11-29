@@ -38,23 +38,25 @@ class AdminPortalController {
     }
 
     renderActivePage() {
-        const path = window.location.pathname;
-        if (path.includes("dashboard.html")) {
-            this.initDashboard();
-        } else if (path.includes("students.html")) {
+        const path = window.location.pathname.toLowerCase();
+
+        // DOM-element check first (100% reliable across Vercel cleanUrls, rewrite rules, and direct links)
+        if (document.getElementById("studentsTableBody") || path.includes("students")) {
             this.initStudents();
-        } else if (path.includes("rooms.html")) {
+        } else if (document.getElementById("adminRoomsVisualGrid") || path.includes("rooms")) {
             this.initRooms();
-        } else if (path.includes("fees.html")) {
+        } else if (document.getElementById("adminFeeLedgerTbody") || path.includes("fees")) {
             this.initFees();
-        } else if (path.includes("attendance.html")) {
+        } else if (document.getElementById("attendanceTableBody") || path.includes("attendance")) {
             this.initAttendance();
-        } else if (path.includes("complaints.html")) {
+        } else if (document.getElementById("complaintsContainer") || path.includes("complaints")) {
             this.initComplaints();
-        } else if (path.includes("notices.html")) {
+        } else if (document.getElementById("adminNoticesList") || path.includes("notices")) {
             this.initNotices();
-        } else if (path.includes("settings.html")) {
+        } else if (document.getElementById("hostelSettingsForm") || path.includes("settings")) {
             this.initSettings();
+        } else if (document.getElementById("adminStatStudents") || path.includes("dashboard")) {
+            this.initDashboard();
         }
     }
 
@@ -196,14 +198,38 @@ class AdminPortalController {
 
         if (addBtn && modal) {
             addBtn.addEventListener("click", () => {
-                form.reset();
-                document.getElementById("studentIdHidden").value = "";
-                document.getElementById("studentModalTitle").textContent = "Register New Student";
+                if (form) form.reset();
+                const hiddenId = document.getElementById("studentIdHidden");
+                if (hiddenId) hiddenId.value = "";
+                const titleEl = document.getElementById("studentModalTitle");
+                if (titleEl) titleEl.textContent = "Register New Student";
                 modal.classList.add("active");
+                // Focus first input
+                setTimeout(() => {
+                    const firstInput = document.getElementById("studentNameInput");
+                    if (firstInput) firstInput.focus();
+                }, 50);
             });
         }
         if (closeBtn && modal) {
             closeBtn.addEventListener("click", () => modal.classList.remove("active"));
+        }
+        if (modal) {
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.remove("active");
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal && modal.classList.contains("active")) {
+                modal.classList.remove("active");
+            }
+        });
+
+        // Auto-open modal if requested via URL param (e.g. from dashboard button)
+        if (window.location.search.includes("action=register") || window.location.hash === "#register") {
+            if (addBtn) {
+                setTimeout(() => addBtn.click(), 100);
+            }
         }
         if (form) {
             form.addEventListener("submit", async (e) => {
